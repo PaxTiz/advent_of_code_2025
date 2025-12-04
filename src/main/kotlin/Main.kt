@@ -17,7 +17,7 @@ fun Environment.toFilename(): String {
 }
 
 fun main() {
-	val environment = Environment.Live
+	val environment = Environment.Test
 	val day = 3
 	
 	val days = mapOf(
