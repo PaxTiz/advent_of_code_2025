@@ -7,41 +7,17 @@ class Day3(environment: Environment) : Day(3, environment) {
 	override fun part1(): Number {
 		val banks = readBanks()
 		
-		var total = 0L
-		for (bank in banks) {
-			var maximumJoltage = 0L
-			val ranges = createRanges(bank, 2)
-			
-			for (range in ranges) {
-				if (range > maximumJoltage) {
-					maximumJoltage = range
-				}
-			}
-			
-			total += maximumJoltage
+		return banks.fold(0L) { current, bank ->
+			current + createRanges(bank, 2)
 		}
-		
-		return total
 	}
 	
 	override fun part2(): Number {
 		val banks = readBanks()
 		
-		var total = 0L
-		for (bank in banks) {
-			var maximumJoltage = 0L
-			val ranges = createRanges(bank, 12)
-			
-			for (range in ranges) {
-				if (range > maximumJoltage) {
-					maximumJoltage = range
-				}
-			}
-			
-			total += maximumJoltage
+		return banks.fold(0L) { current, bank ->
+			current + createRanges(bank, 12)
 		}
-		
-		return total
 	}
 	
 	private fun readBanks(): List<List<Long>> {
@@ -52,24 +28,20 @@ class Day3(environment: Environment) : Day(3, environment) {
 			}
 	}
 	
-	private fun createRanges(elements: List<Long>, size: Int): Set<Long> {
-		val result = mutableSetOf<Long>()
+	private fun createRanges(elements: List<Long>, size: Int): Long {
+		var str = ""
 		
-		fun backtrack(start: Int, current: MutableList<Long>) {
-			if (current.size == size) {
-				result.add(current.joinToString("").toLong())
-				return
-			}
-			for (i in start until elements.size) {
-				current.add(elements[i])
-				backtrack(i + 1, current)
-				current.removeAt(current.size - 1)
-			}
+		var startIndex = 0
+		for (index in size - 1 downTo 0) {
+			val end = elements.size - index
+			val currentElements = elements.subList(startIndex, end)
+			val element = currentElements.max()
+			
+			startIndex += currentElements.indexOf(element) + 1
+			str += element
 		}
 		
-		backtrack(0, mutableListOf())
-		
-		return result
+		return str.toLong()
 	}
 	
 }
