@@ -3,7 +3,7 @@ package fr.vcernuta.days
 import fr.vcernuta.Environment
 
 enum class State { Empty, Paper }
-data class GridItem(val x: Int, val y: Int, val state: State)
+data class GridItem(val x: Int, val y: Int, var state: State)
 
 class Day4(environment: Environment) : Day(4, environment) {
 	
@@ -13,7 +13,7 @@ class Day4(environment: Environment) : Day(4, environment) {
 		
 		var result = 0
 		for (line in parse(grid)) {
-			if (line.count { it.state == State.Paper } < 4) {
+			if (line.value.count { it.state == State.Paper } < 4) {
 				result += 1
 			}
 		}
@@ -22,7 +22,29 @@ class Day4(environment: Environment) : Day(4, environment) {
 	}
 	
 	override fun part2(): Number {
-		return 0
+		val input = readInput().split("\n").map { it.split("") }
+		val grid = createGrid(input)
+		
+		var papers = 0
+		while (true) {
+			val clone = grid.map { it.map { v -> v.copy() } }
+			
+			var result = 0
+			for (line in parse(clone)) {
+				if (line.value.count { it.state == State.Paper } < 4) {
+					grid[line.key.y][line.key.x].state = State.Empty
+					result += 1
+				}
+			}
+			
+			if (result == 0) {
+				break
+			}
+			
+			papers += result
+		}
+		
+		return papers
 	}
 	
 	private fun createGrid(input: List<List<String>>): List<List<GridItem>> {
@@ -47,8 +69,8 @@ class Day4(environment: Environment) : Day(4, environment) {
 		return list
 	}
 	
-	private fun parse(input: List<List<GridItem>>): List<List<GridItem>> {
-		val list = mutableListOf<List<GridItem>>()
+	private fun parse(input: List<List<GridItem>>): Map<GridItem, List<GridItem>> {
+		val list = mutableMapOf<GridItem, List<GridItem>>()
 		
 		for (line in input) {
 			for (element in line) {
@@ -66,7 +88,7 @@ class Day4(environment: Environment) : Day(4, environment) {
 				input.getOrNull(element.y + 1)?.getOrNull(element.x)?.let { elements.add(it) }
 				input.getOrNull(element.y + 1)?.getOrNull(element.x + 1)?.let { elements.add(it) }
 				
-				list.add(elements)
+				list[element] = elements
 			}
 		}
 		
