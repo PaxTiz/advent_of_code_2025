@@ -10,7 +10,7 @@ class Day5(environment: Environment) : Day(5, environment) {
 		
 		var fresh = 0
 		for (id in ids) {
-			var valid = false;
+			var valid = false
 			for (range in ranges) {
 				if (id >= range.left && id <= range.right) {
 					valid = true
@@ -27,10 +27,11 @@ class Day5(environment: Environment) : Day(5, environment) {
 	}
 	
 	override fun part2(): Number {
+		// Expected Result = 345995423801866
+		
 		val (ranges, ids) = createInput()
 		
-		val validRanges = mutableListOf<Range>()
-		
+		val validRanges = mutableSetOf<Range>()
 		for (id in ids) {
 			for (range in ranges) {
 				if (id >= range.left && id <= range.right) {
@@ -39,14 +40,40 @@ class Day5(environment: Environment) : Day(5, environment) {
 			}
 		}
 		
-		val validIds = mutableSetOf<Long>()
-		for (range in validRanges) {
-			for (id in range.left..range.right) {
-				validIds.add(id)
+		val sortedRanges = validRanges.sortedWith { a, b ->
+			if (a.left < b.left) {
+				-1
+			} else if (a.left > b.left) {
+				1
+			} else {
+				if (a.right < b.right) {
+					-1
+				} else {
+					1
+				}
 			}
 		}
 		
-		return validIds.size
+		var total = 0L
+		var lastElement: Long? = null
+		for (range in sortedRanges) {
+			if (lastElement == null) {
+				total += (range.right - range.left + 1)
+			} else {
+				val left = if (lastElement + 1 > range.left) {
+					lastElement
+				} else {
+					range.left
+				}
+				val right = range.right
+				
+				total += (right - left + 1)
+			}
+			
+			lastElement = range.right
+		}
+		
+		return total
 	}
 	
 	private fun createInput(): Pair<List<Range>, List<Long>> {
