@@ -3,10 +3,10 @@ package fr.vcernuta.days
 import fr.vcernuta.Environment
 import kotlin.math.absoluteValue
 
-enum class Direction { Left, Right }
-data class Element(val direction: Direction, val amount: Int)
+private enum class Direction { Left, Right }
+private data class Element(val direction: Direction, val amount: Int)
 
-fun Char.toDirection() = if (this == 'L') Direction.Left else Direction.Right
+private fun Char.toDirection() = if (this == 'L') Direction.Left else Direction.Right
 
 
 class Day1(environment: Environment) : Day(1, environment) {

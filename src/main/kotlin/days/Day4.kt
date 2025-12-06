@@ -2,8 +2,8 @@ package fr.vcernuta.days
 
 import fr.vcernuta.Environment
 
-enum class State { Empty, Paper }
-data class GridItem(val x: Int, val y: Int, var state: State)
+private enum class State { Empty, Paper }
+private data class GridItem(val x: Int, val y: Int, var state: State)
 
 class Day4(environment: Environment) : Day(4, environment) {
 	
