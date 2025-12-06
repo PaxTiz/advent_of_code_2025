@@ -1,8 +1,7 @@
 package fr.vcernuta.days
 
 import fr.vcernuta.Environment
-
-private data class Range(val left: Long, val right: Long)
+import fr.vcernuta.utills.Range
 
 class Day2(environment: Environment) : Day(2, environment) {
 	
