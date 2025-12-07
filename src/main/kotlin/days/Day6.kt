@@ -2,9 +2,9 @@ package fr.vcernuta.days
 
 import fr.vcernuta.Environment
 
-data class Problem(var operation: String, var numbers: MutableList<Long>)
+private data class Problem(var operation: String, var numbers: MutableList<Long>)
 
-fun <T> List<List<T>>.transpose(): List<List<T>> {
+private fun <T> List<List<T>>.transpose(): List<List<T>> {
 	return (this[0].indices).map { i -> (this.indices).map { j -> this[j][i] } }
 }
 
