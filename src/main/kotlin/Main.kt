@@ -1,6 +1,7 @@
 package fr.vcernuta
 
 import fr.vcernuta.days.*
+import fr.vcernuta.days.days.Day6
 
 enum class Environment {
 	Test,
@@ -15,8 +16,8 @@ fun Environment.toFilename(): String {
 }
 
 fun main() {
-	val environment = Environment.Live
-	val day = 5
+	val environment = Environment.Test
+	val day = 6
 	
 	val days = mapOf(
 		1 to Day1(environment),
@@ -24,6 +25,7 @@ fun main() {
 		3 to Day3(environment),
 		4 to Day4(environment),
 		5 to Day5(environment),
+		6 to Day6(environment),
 	)
 	
 	val currentDay = days[day]
