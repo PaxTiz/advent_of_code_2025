@@ -1,7 +1,6 @@
-package fr.vcernuta.days.days
+package fr.vcernuta.days
 
 import fr.vcernuta.Environment
-import fr.vcernuta.days.Day
 
 data class Problem(var operation: String, var numbers: MutableList<Long>)
 

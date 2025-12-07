@@ -1,7 +1,6 @@
 package fr.vcernuta
 
 import fr.vcernuta.days.*
-import fr.vcernuta.days.days.Day6
 
 enum class Environment {
 	Test,
