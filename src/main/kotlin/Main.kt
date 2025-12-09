@@ -16,8 +16,8 @@ fun Environment.toFilename(): String {
 
 fun main() {
 	val environment = Environment.Test
-	val day = 7
-	
+    val day = 8
+
 	val days = mapOf(
 		1 to Day1(environment),
 		2 to Day2(environment),
@@ -26,14 +26,15 @@ fun main() {
 		5 to Day5(environment),
 		6 to Day6(environment),
 		7 to Day7(environment),
+        8 to Day8(environment),
 	)
-	
+
 	val currentDay = days[day]
 	if (currentDay == null) {
 		println("Day $day does not exists")
 		return
 	}
-	
+
 	println("Part 1 : ${currentDay.part1()}")
 	println("Part 2 : ${currentDay.part2()}")
 }

@@ -1,13 +1,13 @@
 package fr.vcernuta.days
 
 import fr.vcernuta.Environment
-import fr.vcernuta.utills.Range
+import fr.vcernuta.Helpers
 
 class Day5(environment: Environment) : Day(5, environment) {
-	
+
 	override fun part1(): Number {
 		val (ranges, ids) = createInput()
-		
+
 		var fresh = 0
 		for (id in ids) {
 			var valid = false
@@ -17,21 +17,21 @@ class Day5(environment: Environment) : Day(5, environment) {
 					break
 				}
 			}
-			
+
 			if (valid) {
 				fresh += 1
 			}
 		}
-		
-		return fresh
+
+        return fresh
 	}
-	
-	override fun part2(): Number {
+
+    override fun part2(): Number {
 		// Expected Result = 345995423801866
-		
-		val (ranges, ids) = createInput()
-		
-		val validRanges = mutableSetOf<Range>()
+
+        val (ranges, ids) = createInput()
+
+        val validRanges = mutableSetOf<Helpers>()
 		for (id in ids) {
 			for (range in ranges) {
 				if (id >= range.left && id <= range.right) {
@@ -39,8 +39,8 @@ class Day5(environment: Environment) : Day(5, environment) {
 				}
 			}
 		}
-		
-		val sortedRanges = validRanges.sortedWith { a, b ->
+
+        val sortedRanges = validRanges.sortedWith { a, b ->
 			if (a.left < b.left) {
 				-1
 			} else if (a.left > b.left) {
@@ -53,8 +53,8 @@ class Day5(environment: Environment) : Day(5, environment) {
 				}
 			}
 		}
-		
-		var total = 0L
+
+        var total = 0L
 		var lastElement: Long? = null
 		for (range in sortedRanges) {
 			if (lastElement == null) {
@@ -66,28 +66,28 @@ class Day5(environment: Environment) : Day(5, environment) {
 					range.left
 				}
 				val right = range.right
-				
-				total += (right - left + 1)
+
+                total += (right - left + 1)
 			}
-			
-			lastElement = range.right
+
+            lastElement = range.right
 		}
-		
-		return total
+
+        return total
 	}
-	
-	private fun createInput(): Pair<List<Range>, List<Long>> {
+
+    private fun createInput(): Pair<List<Helpers>, List<Long>> {
 		val input = readInput()
 		val (rawRanges, rawIds) = input.split("\n\n")
-		
-		val ranges = rawRanges.split("\n").map {
+
+        val ranges = rawRanges.split("\n").map {
 			val (left, right) = it.split("-")
-			Range(left.toLong(), right.toLong())
+            Helpers(left.toLong(), right.toLong())
 		}
-		
-		val ids = rawIds.split("\n").map { it.toLong() }
-		
-		return Pair(ranges, ids)
+
+        val ids = rawIds.split("\n").map { it.toLong() }
+
+        return Pair(ranges, ids)
 	}
-	
+
 }
