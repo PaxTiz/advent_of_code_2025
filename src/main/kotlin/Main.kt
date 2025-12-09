@@ -15,8 +15,8 @@ fun Environment.toFilename(): String {
 }
 
 fun main() {
-	val environment = Environment.Test
-    val day = 8
+    val environment = Environment.Live
+    val day = 9
 
 	val days = mapOf(
 		1 to Day1(environment),
@@ -27,6 +27,7 @@ fun main() {
 		6 to Day6(environment),
 		7 to Day7(environment),
         8 to Day8(environment),
+        9 to Day9(environment),
 	)
 
 	val currentDay = days[day]
