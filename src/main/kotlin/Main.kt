@@ -1,6 +1,7 @@
 package fr.vcernuta
 
 import fr.vcernuta.days.*
+import kotlin.time.measureTimedValue
 
 enum class Environment {
 	Test,
@@ -15,7 +16,7 @@ fun Environment.toFilename(): String {
 }
 
 fun main() {
-    val environment = Environment.Live
+    val environment = Environment.Test
     val day = 9
 
 	val days = mapOf(
@@ -36,6 +37,9 @@ fun main() {
 		return
 	}
 
-	println("Part 1 : ${currentDay.part1()}")
-	println("Part 2 : ${currentDay.part2()}")
+    val (part1, time1) = measureTimedValue { currentDay.part1() }
+    println("Part 1 : $part1 in $time1")
+
+    val (part2, time2) = measureTimedValue { currentDay.part2() }
+    println("Part 2 : $part2 in $time2")
 }
